@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 13px;
+  background: #0a0a14;
+  color: #e2e8f0;
+  overflow: hidden;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2c2c48; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3a3a58; }
+
+/* Selection */
+::selection { background: rgba(99,102,241,0.35); }
+
+/* Textarea resize */
+textarea { resize: vertical; }
+
+/* Drag region for macOS */
+.drag-region { -webkit-app-region: drag; }
+.no-drag { -webkit-app-region: no-drag; }
+
+/* Prompt content monospace display */
+.prompt-text {
+  font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Smooth transitions */
+.drawer-enter { animation: slideIn 0.2s ease-out; }
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+/* Input & Textarea base */
+.field-input {
+  @apply w-full bg-surface-2 border border-border rounded px-3 py-2 text-txt-primary text-xs
+         focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/40
+         placeholder:text-txt-muted transition-colors;
+}
+
+.field-label {
+  @apply block text-xs font-medium text-txt-secondary mb-1;
+}
+
+/* Button variants */
+.btn-primary {
+  @apply px-4 py-1.5 rounded text-xs font-medium bg-accent text-white
+         hover:bg-accent-light transition-colors focus:outline-none focus:ring-2 focus:ring-accent/50;
+}
+
+.btn-ghost {
+  @apply px-3 py-1.5 rounded text-xs font-medium text-txt-secondary
+         hover:bg-surface-3 hover:text-txt-primary transition-colors focus:outline-none;
+}
+
+.btn-danger {
+  @apply px-3 py-1.5 rounded text-xs font-medium text-red-400
+         hover:bg-red-500/10 transition-colors focus:outline-none;
+}
+
+/* Section divider */
+.section-divider {
+  @apply border-t border-border my-3;
+}
